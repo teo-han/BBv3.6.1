@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { createEmptyBoard } from '../js/core/rules.js';
+import { SHAPES } from '../js/core/shapes.js';
+import { boardToMask } from '../js/engine/boardMask.js';
+import { analyzeForPreview } from '../js/engine/blockAnalyzer.js';
+
+const board = createEmptyBoard();
+for (let c = 0; c < 7; c++) board[0][c] = 1;
+const dot = SHAPES.find((s) => s.name === 'dot');
+const h3 = SHAPES.find((s) => s.name === 'h3');
+const preview = analyzeForPreview(boardToMask(board), dot, 0, 7, [h3]);
+assert.equal(preview.valid, true);
+assert.equal(preview.projectedLineCount, 1);
+assert.equal(preview.cells.length, 1);
+assert.equal(typeof preview.futurePlayable, 'boolean');
+assert.ok(['valid', 'clear', 'rainbow'].includes(preview.reason));
+const invalid = analyzeForPreview(boardToMask(board), h3, 0, 6, []);
+assert.equal(invalid.valid, false);
+assert.ok(['outside', 'blocked'].includes(invalid.reason));
+console.log('preview-v32 passed');

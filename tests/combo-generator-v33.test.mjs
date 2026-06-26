@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { createEmptyBoard } from '../js/core/rules.js';
+import { levelProfile } from '../js/core/levels.js';
+import { SHAPES } from '../js/core/shapes.js';
+import { boardToMask } from '../js/engine/boardMask.js';
+import { buildGenerationSnapshot, scoreHandForCombo } from '../js/engine/blockPieceGenerator.js';
+
+const byName = Object.fromEntries(SHAPES.map((shape) => [shape.name, shape]));
+const board = createEmptyBoard();
+for (let c = 0; c < 5; c++) board[0][c] = 1;
+for (let r = 2; r < 6; r++) board[r][7] = 1;
+const mask = boardToMask(board);
+const profile = levelProfile(35, 'level');
+const snapshot = buildGenerationSnapshot(board, { level: 35, mode: 'level', setCounter: 4, score: 2500, moves: 48, lines: 18, drought: 2, invalid: 0, bestCombo: 1, targetLines: profile.targetLines, targetCombo: profile.targetCombo }, profile, { dda: true, boosters: false });
+const comboHand = [byName.h3, byName.v3, byName.dot];
+const awkwardHand = [byName.diag3a, byName.diag3b, byName.l4a];
+const comboScore = scoreHandForCombo(mask, comboHand, snapshot);
+const awkwardScore = scoreHandForCombo(mask, awkwardHand, snapshot);
+assert.ok(comboScore > awkwardScore, `combo-oriented hand should score higher (${comboScore} > ${awkwardScore})`);
+assert.ok(comboScore > 20, 'combo score should capture immediate/two-step clear potential');
+console.log('combo-generator-v33 passed');

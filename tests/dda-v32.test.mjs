@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { createEmptyBoard } from '../js/core/rules.js';
+import { SHAPES } from '../js/core/shapes.js';
+import { analyzeBoard } from '../js/core/analyzer.js';
+import { adaptivePressure, computeBoardPressure, computePlayerPressure, computeSessionPressure, selectWholeSetGuaranteeLevel, targetMode } from '../js/engine/blockDdaPolicy.js';
+
+const empty = createEmptyBoard();
+const emptyMetrics = analyzeBoard(empty, SHAPES.slice(0, 6));
+const blocked = createEmptyBoard();
+for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) blocked[r][c] = 1;
+blocked[7][7] = 0; blocked[7][6] = 0; blocked[6][7] = 0;
+const blockedMetrics = analyzeBoard(blocked, SHAPES.slice(0, 6));
+assert.equal(computeBoardPressure(blockedMetrics) > computeBoardPressure(emptyMetrics), true);
+const player = { level: 30, mode: 'level', moves: 20, lines: 2, drought: 4, invalid: 2, bestCombo: 0, targetLines: 30, targetCombo: 3, playerStyle: 'safe', averageMoveQuality: 0.25 };
+assert.equal(computePlayerPressure(player) > 0.35, true);
+assert.equal(computeSessionPressure(player, blockedMetrics) >= 0, true);
+assert.equal(adaptivePressure(blockedMetrics, player) > adaptivePressure(emptyMetrics, { ...player, drought: 0, invalid: 0, averageMoveQuality: 0.7 }), true);
+assert.equal(targetMode(blockedMetrics, 0.8, player, { targetCombo: 3 }), 'safety');
+assert.equal(selectWholeSetGuaranteeLevel({ dda: false }, 0.2, 'skill'), 'strict');
+console.log('dda-v32 passed');

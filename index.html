@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#2068D8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="application-name" content="Block Burst" />
+  <meta name="apple-mobile-web-app-title" content="Block Burst" />
+  <meta name="msapplication-TileColor" content="#0B1B5E" />
+  <meta name="msapplication-config" content="browserconfig.xml" />
+  <link rel="icon" href="assets/icons/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="mask-icon" href="assets/icons/icon.svg" color="#0B1B5E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Block Burst - Premium Block Puzzle</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true"></div>
+
+  <section id="homeScreen" class="screen home-screen active" data-screen="home" aria-label="Ana menü">
+    <header class="home-topbar" aria-label="Ana menü üst bilgisi">
+      <span aria-hidden="true"></span>
+      <button id="homeSettingsButton" class="icon-button home-settings-button" type="button" aria-label="Ayarlar">⚙</button>
+    </header>
+    <div class="home-hero">
+      <div class="brand home-brand" aria-label="Block Burst">
+        <span class="brand-crown">★</span>
+        <span class="brand-word brand-a">B</span><span class="brand-word brand-b">L</span><span class="brand-word brand-c">O</span><span class="brand-word brand-d">C</span><span class="brand-word brand-e">K</span>
+        <span class="brand-sub">BURST</span>
+      </div>
+      <div class="mini-board-preview" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span class="filled red"></span><span class="filled blue"></span><span></span>
+        <span></span><span class="filled yellow"></span><span class="filled green"></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <button id="homePlayButton" class="primary-button hero-play" type="button" data-i18n="play">Oyna</button>
+      <p id="homeBestScore" class="home-best">Rekor 0</p>
+    </div>
+
+    <div class="home-card-grid">
+      <button id="homeDailyButton" class="menu-card daily-card" type="button">
+        <span class="card-badge" data-i18n="today">Bugün</span>
+        <strong data-i18n="dailyChallenge">Günlük Görev</strong>
+        <small data-i18n="dailyHint">Sabit seed, kısa hedef, temiz ödül.</small>
+      </button>
+      <button id="homeModesButton" class="menu-card" type="button">
+        <span class="card-icon">▦</span>
+        <strong data-i18n="modes">Modlar</strong>
+        <small data-i18n="modesHint">Classic, Daily, Adventure, Relax.</small>
+      </button>
+      <button id="homeThemesButton" class="menu-card" type="button">
+        <span class="card-icon">◆</span>
+        <strong data-i18n="themes">Temalar</strong>
+        <small data-i18n="themesHint">Premium, wood, jewel, heart ve high contrast.</small>
+      </button>
+    </div>
+  </section>
+
+  <section id="modeScreen" class="screen menu-screen hidden" data-screen="modes" aria-label="Mod seçimi">
+    <header class="screen-header">
+      <button class="icon-button" type="button" data-target-screen="home" aria-label="Geri">←</button>
+      <h1 data-i18n="modes">Modlar</h1>
+      <button class="icon-button" type="button" data-target-screen="settings" aria-label="Ayarlar">⚙</button>
+    </header>
+    <div class="mode-card-list">
+      <button class="mode-card recommended" type="button" data-play-mode="endless">
+        <span class="mode-icon mode-icon-board">🏆</span>
+        <strong data-i18n="classicMode">Classic</strong>
+        <small data-i18n="classicModeHint">Zamansız yüksek skor koşusu.</small>
+        <span class="mode-chip-row" data-mode-meta="endless" aria-label="Classic mod bilgileri"></span>
+      </button>
+      <button class="mode-card" type="button" data-play-mode="level">
+        <span class="mode-icon mode-icon-path">🧭</span>
+        <strong data-i18n="adventureMode">Adventure</strong>
+        <small data-i18n="adventureModeHint">Hedefli 100 level ilerlemesi.</small>
+        <span class="mode-chip-row" data-mode-meta="level" aria-label="Adventure mod bilgileri"></span>
+      </button>
+      <button class="mode-card" type="button" data-play-mode="daily">
+        <span class="mode-icon mode-icon-daily">📅</span>
+        <strong data-i18n="dailyChallenge">Günlük Görev</strong>
+        <small data-i18n="dailyHint">Sabit seed, kısa hedef, temiz ödül.</small>
+        <span class="mode-chip-row" data-mode-meta="daily" aria-label="Günlük görev bilgileri"></span>
+      </button>
+      <button class="mode-card" type="button" data-play-mode="relax">
+        <span class="mode-icon mode-icon-relax">🌿</span>
+        <strong data-i18n="relaxMode">Relax</strong>
+        <small data-i18n="relaxModeHint">Daha sakin dağılım, düşük efekt.</small>
+        <span class="mode-chip-row" data-mode-meta="relax" aria-label="Relax mod bilgileri"></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="dailyScreen" class="screen menu-screen hidden" data-screen="daily" aria-label="Günlük görev">
+    <header class="screen-header">
+      <button class="icon-button" type="button" data-target-screen="home" aria-label="Geri">←</button>
+      <h1 data-i18n="dailyChallenge">Günlük Görev</h1>
+      <button class="icon-button" type="button" data-target-screen="settings" aria-label="Ayarlar">⚙</button>
+    </header>
+    <article class="daily-panel">
+      <span id="dailyDate" class="daily-date">—</span>
+      <h2 data-i18n="dailyTitle">Bugünün blok ritmi</h2>
+      <p data-i18n="dailyDescription">Sabit seed, kısa hedef ve tek dokunuşla başlangıç. Reklam veya zorunlu ödül akışı yok.</p>
+      <div class="daily-objective"><span data-i18n="target">Hedef</span><strong id="dailyTargetValue">20 çizgi</strong></div>
+      <div class="daily-meta-grid" aria-label="Günlük ilerleme">
+        <span><small data-i18n="dailyBest">Günlük rekor</small><strong id="dailyBestValue">0</strong></span>
+        <span><small data-i18n="dailyStreak">Seri</small><strong id="dailyStreakValue">0</strong></span>
+        <span><small data-i18n="reward">Ödül</small><strong id="dailyRewardValue">+30 XP</strong></span>
+      </div>
+      <button id="dailyPlayButton" class="primary-button" type="button" data-i18n="startDaily">Günlüğü Başlat</button>
+    </article>
+  </section>
+
+  <section id="adventureScreen" class="screen menu-screen hidden" data-screen="adventure" aria-label="Adventure haritası">
+    <header class="screen-header">
+      <button class="icon-button" type="button" data-target-screen="modes" aria-label="Geri">←</button>
+      <h1 data-i18n="adventureMode">Adventure</h1>
+      <button class="icon-button" type="button" data-target-screen="settings" aria-label="Ayarlar">⚙</button>
+    </header>
+    <p class="screen-lead" data-i18n="adventureMapHint">Bölümler, hedefler ve ödüller. Geçerli level belirgin, kilitli level baskısız gösterilir.</p>
+    <div id="adventureChapterList" class="chapter-list" aria-label="Level bölümleri"></div>
+  </section>
+
+  <section id="themeScreen" class="screen menu-screen hidden" data-screen="themes" aria-label="Tema seçimi">
+    <header class="screen-header">
+      <button class="icon-button" type="button" data-target-screen="home" aria-label="Geri">←</button>
+      <h1 data-i18n="themes">Temalar</h1>
+      <button class="icon-button" type="button" data-target-screen="settings" aria-label="Ayarlar">⚙</button>
+    </header>
+    <article id="themeLivePreview" class="theme-live-preview" aria-live="polite" aria-label="Seçili tema önizlemesi"></article>
+    <div id="themeCardList" class="theme-card-list" aria-label="Tema kartları"></div>
+  </section>
+
+  <div id="gameShell" class="shell game-screen hidden" data-screen="game">
+    <header class="gameplay-topbar" aria-label="Oynanış üst bilgisi">
+      <div class="best-score-pill" aria-label="En iyi skor">
+        <span class="stat-label" data-i18n="best">Rekor</span>
+        <strong id="bestValue">0</strong>
+        <span id="streakDisplay" class="streak-badge hidden">🔥 0</span>
+      </div>
+      <div class="score-hero" aria-label="Skor">
+        <span class="stat-label" data-i18n="score">Skor</span>
+        <strong id="scoreValue">0</strong>
+        <span id="xpDisplay" class="xp-badge hidden">⭐ 0</span>
+        <span id="multiplierDisplay" class="multiplier-badge hidden">×1.0</span>
+      </div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="Ayarlar">⚙</button>
+    </header>
+
+    <main class="game-card" id="gameCard">
+      <section class="target-panel level-only" aria-label="Hedefler">
+        <div class="level-chip"><span data-i18n="level">Level</span><strong id="levelValue">1</strong></div>
+        <div class="target-row">
+          <span id="targetLabel">Hedef</span>
+          <strong id="targetValue">0 / 0</strong>
+        </div>
+        <div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div>
+      </section>
+
+      <section id="boardWrap" class="board-wrap" aria-label="Oyun alanı">
+        <div id="board" class="board" role="grid" aria-label="8x8 blok tahtası"></div>
+        <div id="floatingLayer" class="floating-layer" aria-hidden="true"></div>
+      </section>
+
+      <section id="tray" class="tray" aria-label="Yerleştirilecek parçalar"></section>
+
+      <section id="boosterBar" class="booster-bar hidden" aria-label="Yardımcılar">
+        <button id="hintButton" class="booster-button" type="button"><span>💡</span><strong id="hintCount">0</strong></button>
+        <button id="shuffleButton" class="booster-button" type="button"><span>🔀</span><strong id="shuffleCount">0</strong></button>
+        <button id="laserButton" class="booster-button" type="button"><span>⚡</span><strong id="laserCount">0</strong></button>
+        <button id="bombButton" class="booster-button" type="button"><span>💥</span><strong id="bombCount">0</strong></button>
+      </section>
+
+      <section class="level-next-row level-only hidden" aria-label="Sonraki level">
+        <button id="nextLevelButton" class="primary-button hidden" type="button" data-i18n="nextLevel">Sonraki Level</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-card">
+      <header class="modal-header">
+        <h2 data-i18n="settings">Ayarlar</h2>
+        <button class="icon-button" value="close" type="submit" aria-label="Kapat">×</button>
+      </header>
+      <nav class="settings-category-tabs" aria-label="Ayar kategorileri">
+        <button type="button" class="settings-tab active" data-settings-category="gameplay" data-i18n="settingsGameplay">Oynanış</button>
+        <button type="button" class="settings-tab" data-settings-category="controls" data-i18n="settingsControls">Kontrol</button>
+        <button type="button" class="settings-tab" data-settings-category="visual" data-i18n="settingsVisual">Görsel</button>
+        <button type="button" class="settings-tab" data-settings-category="accessibility" data-i18n="settingsAccessibility">Erişilebilirlik</button>
+      </nav>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="language">Dil</span>
+        <select id="languageSelect">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="sound">Ses</span>
+        <input id="soundToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="controls">
+        <span data-i18n="haptics">Titreşim</span>
+        <input id="hapticToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="visual">
+        <span data-i18n="effects">Efekt yoğunluğu</span>
+        <select id="effectSelect">
+          <option value="normal" data-i18n="effectsNormal">Normal</option>
+          <option value="low" data-i18n="effectsLow">Düşük</option>
+        </select>
+      </label>
+
+      <label class="setting-line" data-setting-category="accessibility">
+        <span data-i18n="reducedMotion">Azaltılmış hareket</span>
+        <input id="reducedMotionToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="visual">
+        <span data-i18n="theme">Tema</span>
+        <select id="themeSelect">
+          <option value="premiumClassic" data-i18n="themePremium">Premium Classic</option>
+          <option value="cozyWood" data-i18n="themeWood">Cozy Wood</option>
+          <option value="jewel" data-i18n="themeJewel">Jewel</option>
+          <option value="heartPet" data-i18n="themeHeart">Heart/Pet</option>
+          <option value="highContrast" data-i18n="themeHighContrast">High Contrast</option>
+        </select>
+      </label>
+
+      <label class="setting-line" data-setting-category="accessibility">
+        <span data-i18n="highContrast">Yüksek kontrast</span>
+        <input id="highContrastToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="accessibility">
+        <span data-i18n="colorblind">Renk körlüğü desenleri</span>
+        <input id="colorblindToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="accessibility">
+        <span data-i18n="largerText">Büyük metin</span>
+        <input id="largerTextToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="visual">
+        <span data-i18n="uiScale">UI ölçeği</span>
+        <select id="uiScaleSelect">
+          <option value="compact" data-i18n="uiScaleCompact">Kompakt</option>
+          <option value="normal" data-i18n="uiScaleNormal">Normal</option>
+          <option value="large" data-i18n="uiScaleLarge">Büyük</option>
+        </select>
+      </label>
+
+      <label class="setting-line" data-setting-category="accessibility">
+        <span data-i18n="strongerGrid">Güçlü grid çizgileri</span>
+        <input id="strongerGridToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line setting-line-stacked" data-setting-category="gameplay">
+        <span><strong data-i18n="smartDifficulty">Akıllı zorluk</strong><small data-i18n="smartDifficultyNote">Parça setleri tahtaya göre dengelenir.</small></span>
+        <input id="ddaToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line setting-line-stacked" data-setting-category="gameplay">
+        <span><strong data-i18n="boosters">Boosterlar</strong><small data-i18n="boosterShortNote">Kapalı başlar; reklamlı kurtarma zorunlu değildir.</small></span>
+        <input id="boosterToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="settingsUndo">Geri almayı aç</span>
+        <input id="undoToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="settingsStreakBonus">Seri çarpanı</span>
+        <input id="streakBonusToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="settingsBreakComboOnInvalid">Geçersiz hamle kombo kırsın</span>
+        <input id="breakComboToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <label class="setting-line" data-setting-category="gameplay">
+        <span data-i18n="settingsSpeedBonus">Hız bonusu</span>
+        <input id="speedBonusToggle" class="switch-input" type="checkbox" role="switch" />
+      </label>
+
+      <p class="setting-note" data-i18n="boosterNote">Boosterlar kapalı başlar. Reklamlı kurtarma zorunlu değildir.</p>
+    </form>
+  </dialog>
+
+  <dialog id="levelDetailDialog" class="modal level-detail-dialog">
+    <form method="dialog" class="modal-card level-detail-card">
+      <header class="modal-header">
+        <h2 id="levelDetailTitle">Level 1</h2>
+        <button class="icon-button" value="close" type="submit" aria-label="Kapat">×</button>
+      </header>
+      <div class="level-detail-grid">
+        <span><small data-i18n="target">Hedef</small><strong id="levelDetailObjective">0</strong></span>
+        <span><small data-i18n="difficulty">Zorluk</small><strong id="levelDetailDifficulty">Normal</strong></span>
+        <span><small data-i18n="reward">Ödül</small><strong id="levelDetailReward">XP</strong></span>
+      </div>
+      <p class="setting-note" data-i18n="boosterNoPressure">Booster önerisi baskıcı değildir; level booster olmadan başlatılabilir.</p>
+      <button id="levelDetailStart" class="primary-button" value="start" type="button" data-i18n="startLevel">Level Başlat</button>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal result-dialog">
+    <form method="dialog" class="modal-card result-card">
+      <div id="resultIcon" class="result-icon" aria-hidden="true">🏆</div>
+      <h2 id="resultTitle">Level Tamamlandı</h2>
+      <p id="resultSubtitle" class="result-subtitle">Harika!</p>
+      <div class="result-stat-grid" aria-label="Sonuç özeti">
+        <span><small data-i18n="finalScore">Skor</small><strong id="resultScoreValue">0</strong></span>
+        <span><small data-i18n="best">Rekor</small><strong id="resultBestValue">0</strong></span>
+        <span><small data-i18n="linesCleared">Çizgi</small><strong id="resultLinesValue">0</strong></span>
+        <span><small data-i18n="bestCombo">En iyi kombo</small><strong id="resultComboValue">0</strong></span>
+        <span><small data-i18n="xpEarned">XP</small><strong id="resultXpValue">0</strong></span>
+        <span><small data-i18n="clearStreak">Streak</small><strong id="resultStreakValue">0</strong></span>
+      </div>
+      <section class="reward-summary" aria-label="Ödül özeti">
+        <span id="resultRewardIcon" aria-hidden="true">🎁</span>
+        <strong id="resultRewardTitle">Ödül</strong>
+        <small id="resultRewardDetail">+25 XP</small>
+      </section>
+      <p class="result-tip" data-i18n="retryTip">İpucu: büyük parçalar için 3x3 alan bırak.</p>
+      <div class="result-actions">
+        <button id="resultHome" class="secondary-button" value="home" type="submit" data-i18n="homeMenuShort">Ana Menü</button>
+        <button id="resultRestart" class="primary-button" value="restart" type="submit" data-i18n="playAgain">Tekrar Oyna</button>
+        <button id="resultNext" class="primary-button hidden" value="next" type="submit" data-i18n="nextLevel">Sonraki Level</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="pauseDialog" class="modal pause-dialog">
+    <form method="dialog" class="modal-card pause-card">
+      <header class="modal-header">
+        <h2 data-i18n="pauseTitle">Oyun Duraklatıldı</h2>
+        <button id="pauseCloseButton" class="icon-button" value="resume" type="submit" aria-label="Kapat">×</button>
+      </header>
+      <p class="pause-copy" data-i18n="pauseSubtitle">Devam edebilir, yeniden başlayabilir veya ana menüye dönebilirsin.</p>
+      <div class="pause-actions">
+        <button id="pauseHomeButton" class="secondary-button" value="home" type="submit" data-i18n="homeMenu">Ana Menü</button>
+        <button id="pauseRestartButton" class="secondary-button" value="restart" type="submit" data-i18n="restart">Yeniden</button>
+        <button id="pauseResumeButton" class="primary-button" value="resume" type="submit" data-i18n="resumeGame">Devam Et</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="exitToast" class="toast hidden" role="status" aria-live="polite" data-i18n="doubleBackExit">Çıkmak için tekrar bas.</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "blockblast-modular-clone",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/engine.test.mjs && node tests/rules.v2.test.mjs && node tests/analyzer.v2.test.mjs && node tests/generator.v2.test.mjs && node tests/simulation.v2.test.mjs && node tests/state.v2.test.mjs && node tests/reducer.v3.test.mjs && node tests/ddatoggle.v3.test.mjs && node tests/fairness.v3.test.mjs && node tests/performance.v3.test.mjs && node tests/compat.v3.test.mjs && node tests/mobile-layout.v3.test.mjs && node tests/ui-layout.v31.test.mjs && node tests/ui-feedback.v31.test.mjs && node tests/reduced-motion.v31.test.mjs && node tests/cleanup.v31.test.mjs && node tests/player-model.v32.test.mjs && node tests/dda-v32.test.mjs && node tests/preview-v32.test.mjs && node tests/drag-state-v32.test.mjs && node tests/performance-v32.test.mjs && node tests/cleanup-v32.test.mjs && node tests/shapes-v33.test.mjs && node tests/feature-extractor-v33.test.mjs && node tests/player-profile-v33.test.mjs && node tests/dda-policy-v33.test.mjs && node tests/generator-v33.test.mjs && node tests/combo-generator-v33.test.mjs && node tests/drag-snap-v33.test.mjs && node tests/preview-v33.test.mjs && node tests/simulation/dda-simulation.v33.test.mjs && node tests/ui-theme-v34.test.mjs && node tests/ui-accessibility-v34.test.mjs && node tests/ui-layout-v34.test.mjs && node tests/ui-touch-target-v34.test.mjs && node tests/ui-menu-flow-v34.test.mjs && node tests/ui-theme-screen-v34.test.mjs && node tests/ui-settings-categories-v34.test.mjs && node tests/ui-first-play-v34.test.mjs && node tests/ui-feedback-tiers-v34.test.mjs && node tests/ui-gameover-v34.test.mjs && node tests/ui-reduced-effects-v34.test.mjs && node tests/ui-dpr-v34.test.mjs && node tests/ui-no-render-mutation-v34.test.mjs && node tests/ui-gameplay-minimal-v35.test.mjs && node tests/lifecycle-cleanup-v35.test.mjs && node tests/security-dom-v35.test.mjs && node tests/code-hygiene-v35.test.mjs && node tests/daily-seed-v35.test.mjs && node tests/adventure-progress-v35.test.mjs && node tests/reward-summary-v35.test.mjs && node tests/ui-daily-flow-v35.test.mjs && node tests/ui-adventure-map-v35.test.mjs && node tests/import-contract-v35.test.mjs && node tests/no-orphan-modules-v35.test.mjs && node tests/ui-screen-lifecycle-v35.test.mjs && node tests/visual-rng-v35.test.mjs && node tests/final-static-audit-v35.test.mjs && node tests/phase1-v36-suite.mjs && node tests/phase2-v36-suite.mjs && node tests/phase3-v36-suite.mjs",
+    "serve": "python -m http.server 8080",
+    "test:syntax": "find js tests -name \"*.js\" -o -name \"*.mjs\" | sort | xargs -n 1 node --check",
+    "audit": "node tests/security-dom-v35.test.mjs && node tests/code-hygiene-v35.test.mjs && node tests/lifecycle-cleanup-v35.test.mjs && node tests/import-contract-v35.test.mjs && node tests/no-orphan-modules-v35.test.mjs && node tests/ui-screen-lifecycle-v35.test.mjs && node tests/visual-rng-v35.test.mjs && node tests/final-static-audit-v35.test.mjs && node tests/phase1-v36-suite.mjs && node tests/phase2-v36-suite.mjs && node tests/phase3-v36-suite.mjs",
+    "sim:stress": "node tests/simulation/long-run-stress-v35.mjs",
+    "test:phase3": "node tests/phase3-suite-v35.mjs",
+    "audit:deep": "npm run audit && npm run test:phase3 && npm run test:phase3-v36",
+    "test:phase1": "node tests/phase1-v36-suite.mjs",
+    "test:phase2": "node tests/phase2-v36-suite.mjs",
+    "test:phase3-v36": "node tests/phase3-v36-suite.mjs",
+    "test:pwa": "node tests/pwa-assets-v36.test.mjs"
+  }
+}
